@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Triqui con Algoritmo Genético</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="title-bar">
+            <span>Triqui by Contre17</span>
+            <div class="window-controls">
+                <div class="control-btn minimize"></div>
+                <div class="control-btn maximize"></div>
+                <div class="control-btn close"></div>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="player-stats">
+                <h3>Jugador 1</h3>
+                <div><strong>CONTRE17</strong></div>
+                <div class="stat-item">Ganadas: <span id="humanWins">0</span></div>
+                <div class="stat-item">Empatadas: <span id="humanTies">0</span></div>
+                <div class="stat-item">Perdidas: <span id="humanLosses">0</span></div>
+                <div class="player-symbol x-symbol">×</div>
+            </div>
+
+            <div class="game-board">
+                <div class="board-title">Turno de <span id="currentPlayerName">CONTRE17</span></div>
+                
+                <div class="board" id="gameBoard">
+                    <div class="cell" data-index="0"></div>
+                    <div class="cell" data-index="1"></div>
+                    <div class="cell" data-index="2"></div>
+                    <div class="cell" data-index="3"></div>
+                    <div class="cell" data-index="4"></div>
+                    <div class="cell" data-index="5"></div>
+                    <div class="cell" data-index="6"></div>
+                    <div class="cell" data-index="7"></div>
+                    <div class="cell" data-index="8"></div>
+                </div>
+
+                <div class="controls">
+                    <button class="btn" id="newGameBtn">Nuevo Juego</button>
+                    <button class="btn" id="resetStatsBtn">Reiniciar Estadísticas</button>
+                </div>
+
+                <div class="status" id="gameStatus">¡Haz tu jugada!</div>
+
+                <div class="genetic-info">
+                    <strong>Algoritmo Genético - IA Evolutiva</strong>
+                    <div class="genetic-stats">
+                        <div class="genetic-stat">
+                            <div>Generación: <span id="generation">1</span></div>
+                            <div>Población: <span id="population">50</span></div>
+                        </div>
+                        <div class="genetic-stat">
+                            <div>Fitness: <span id="fitness">0.75</span></div>
+                            <div>Mutación: <span id="mutation">5%</span></div>
+                        </div>
+                    </div>
+                    <div class="evolution-controls">
+                        <button class="small-btn" id="evolveBtn">Evolucionar IA</button>
+                        <button class="small-btn" id="resetAIBtn">Reiniciar IA</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="player-stats">
+                <h3>Jugador 2</h3>
+                <div><strong>Computadora</strong></div>
+                <div class="stat-item">Ganadas: <span id="aiWins">0</span></div>
+                <div class="stat-item">Empatadas: <span id="aiTies">0</span></div>
+                <div class="stat-item">Perdidas: <span id="aiLosses">0</span></div>
+                <div class="player-symbol o-symbol">○</div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <strong>ContreSpace</strong> | Desarrollado por Contre17 | IA con Algoritmo Genético
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/genetic-algorithm.js"></script>
+    <script src="js/game-logic.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
