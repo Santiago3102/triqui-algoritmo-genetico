@@ -1,0 +1,254 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+    background-color: #f0f0f0;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    background-color: white;
+    border: 2px solid #666;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.title-bar {
+    background-color: #0078d4;
+    color: white;
+    padding: 8px 16px;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.window-controls {
+    display: flex;
+    gap: 4px;
+}
+
+.control-btn {
+    width: 16px;
+    height: 16px;
+    border-radius: 2px;
+    cursor: pointer;
+}
+
+.minimize { background-color: #ffc107; }
+.maximize { background-color: #28a745; }
+.close { background-color: #dc3545; }
+
+.main-content {
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.player-stats {
+    width: 150px;
+    border: 1px solid #ccc;
+    padding: 15px;
+    text-align: center;
+    background-color: #f9f9f9;
+}
+
+.player-stats h3 {
+    margin: 0 0 10px 0;
+    font-size: 14px;
+}
+
+.stat-item {
+    margin: 5px 0;
+    font-size: 12px;
+}
+
+.player-symbol {
+    width: 40px;
+    height: 40px;
+    border: 2px solid #333;
+    border-radius: 50%;
+    margin: 10px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    font-weight: bold;
+    user-select: none; /* Evita la selección de texto */
+}
+
+.game-board {
+    flex: 1;
+    text-align: center;
+}
+
+.board-title {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, 100px);
+    grid-template-rows: repeat(3, 100px);
+    gap: 2px;
+    margin: 0 auto;
+    background-color: #333;
+    border: 2px solid #333;
+}
+
+.cell {
+    background-color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    user-select: none; /* Evita la selección de texto */
+    outline: none; /* Elimina el outline cuando se hace click */
+    border: none; /* Elimina cualquier borde que pueda aparecer */
+    -webkit-tap-highlight-color: transparent; /* Elimina highlight en móviles */
+}
+
+.cell:hover {
+    background-color: #e0e0e0;
+}
+
+.cell:focus {
+    outline: none; /* Elimina el focus outline */
+    box-shadow: none; /* Elimina cualquier sombra de focus */
+}
+
+.cell.disabled {
+    cursor: not-allowed;
+}
+
+.x-symbol {
+    color: #dc3545;
+    user-select: none; /* Evita la selección del símbolo */
+    pointer-events: none; /* Evita eventos del ratón en el símbolo */
+}
+
+.o-symbol {
+    color: #007bff;
+    user-select: none; /* Evita la selección del símbolo */
+    pointer-events: none; /* Evita eventos del ratón en el símbolo */
+}
+
+.controls {
+    margin-top: 20px;
+}
+
+.btn {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    margin: 5px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    outline: none; /* Elimina outline de los botones */
+}
+
+.btn:hover {
+    background-color: #0056b3;
+}
+
+.btn:focus {
+    outline: none; /* Elimina outline cuando se enfocan */
+    box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.5); /* Agrega un sutil box-shadow para accesibilidad */
+}
+
+.btn:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
+
+.status {
+    margin-top: 15px;
+    font-size: 16px;
+    font-weight: bold;
+    min-height: 20px;
+}
+
+.footer {
+    background-color: #f8f9fa;
+    padding: 10px;
+    border-top: 1px solid #dee2e6;
+    text-align: center;
+    font-size: 12px;
+    color: #666;
+}
+
+.genetic-info {
+    margin-top: 20px;
+    padding: 10px;
+    background-color: #e9ecef;
+    border-radius: 4px;
+    font-size: 12px;
+}
+
+.genetic-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.genetic-stat {
+    text-align: center;
+}
+
+.evolution-controls {
+    margin-top: 10px;
+    text-align: center;
+}
+
+.small-btn {
+    background-color: #28a745;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    margin: 2px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 11px;
+    outline: none; /* Elimina outline */
+}
+
+.small-btn:hover {
+    background-color: #218838;
+}
+
+.small-btn:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(40, 167, 69, 0.5);
+}
+
+.winner-cell {
+    background-color: #90EE90 !important;
+}
+
+/* Elimina cualquier selección de texto en toda la aplicación */
+* {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    -khtml-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+}
+
+/* Permite selección solo en inputs y elementos editables si los hay */
+input, textarea {
+    -webkit-user-select: text;
+    -khtml-user-select: text;
+    -moz-user-select: text;
+    -ms-user-select: text;
+    user-select: text;
+}
